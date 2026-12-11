@@ -1,0 +1,11 @@
+{
+  "pose": {
+    "node_id": "2",
+    "input": "image"
+  },
+  "design": {
+    "node_id": "3",
+    "input": "image"
+  },
+  "output_node": "21"
+}

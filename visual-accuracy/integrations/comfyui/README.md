@@ -1,5 +1,44 @@
-# ComfyUI extension
+# Один кадр із заданою позою в локальному ComfyUI
 
-This directory documents the Phase 3 extension point. The MVP uses ImageGen.
+Перший сценарій Phase 3 використовує запущений локальний ComfyUI, сумісні вже встановлені моделі й workflow, експортований у форматі API. Для пілота підготуйте карту OpenPose або DWPose у ракурсі потрібної фази кроку. Workflow застосовує ControlNet до карти й повертає один PNG із прозорим фоном і розміром за Visual Profile. Роздільність під час генерації, матування та фінальне компонування задає workflow. [Локальний API ComfyUI](https://docs.comfy.org/development/comfyui-server/comms_routes)
 
-A future adapter can map a visual specification and authorized reference files to a user-supplied compatible workflow on a local ComfyUI server. Match node types and model names to that workflow. Route pose work through available OpenPose, DWPose or Animal Pose nodes, geometry through depth, Canny, lineart or segmentation, and localized edits through inpainting. Submit through the server API, poll the job with a bounded wait, and return the resulting raster for visual review. Preserve the effective workflow, seed and model identifiers when available. Model installation and downloads are user-controlled.
+## Прив’язки до API-графа
+
+У файлі прив’язок вкажіть фактичні ідентифікатори вузлів та ім’я поля, у яке потрібно підставити завантажене зображення. Підтримуються вбудовані `ControlNetApply`, `ControlNetApplyAdvanced` і `ControlNetApplySD3`. Карта має надходити до входу `image` вузла керування, а його результат — до вибраного виходу через ланцюжок генерації. Вихід у прикладі — вузол, що повертає рівно один растр.
+
+```json
+{
+  "pose": {"node_id": "13", "input": "image"},
+  "output_node": "24"
+}
+```
+
+Для workflow з референсом дизайну додайте об’єкт `design` з такими самими полями та передайте зображення через `--design-reference`. Перевірте наявність моделі у списку `GET /models/controlnet` на вибраному сервері. Моделі й вузли встановлюються окремо.
+
+## Запуск NE3
+
+Приклад із кореня проєкту використовує [перевірений API-workflow NE3](workflows/ne3/workflow-api.json), DreamShaper 8 та [OpenPose ControlNet 1.1 для SD 1.5](https://huggingface.co/comfyanonymous/ControlNet-v1-1_fp16_safetensors/blob/main/control_v11p_sd15_openpose_fp16.safetensors). `NE` визначає рядок профілю, а `3` — третю фазу, рахуючи від одиниці. Карта пози й референс у наборі підготовлені відносно затвердженого NE3. Workflow генерує у 512×512, формує альфа-маску й зменшує кадр до 128×128. Для усунення локального дефекту альфи він використовує референс у невеликій області підйому переднього черевика.
+
+```powershell
+$ne3Workflow = 'visual-accuracy/integrations/comfyui/workflows/ne3'
+python -B visual-accuracy/scripts/generate_comfyui_frame.py `
+  --server http://127.0.0.1:8188 `
+  --workflow "$ne3Workflow/workflow-api.json" --bindings "$ne3Workflow/bindings.json" `
+  --pose "$ne3Workflow/ne3-pose.png" --design-reference "$ne3Workflow/ne3-design-matte-reference.png" `
+  --profile cyberpunk-character.visual-profile.json `
+  --direction NE --phase 3 --output-dir validation-reports/phase-3 --timeout 600
+```
+
+Можна використовувати `127.0.0.1`, `localhost` або `[::1]`. Команда створює унікальний каталог із `run.json`, затвердженою коміркою для огляду та, коли доступні, ефективним workflow і `candidate.png`. Код `0` і статус `AWAITING_REVIEW` означають проходження технічної перевірки, `1` — технічні розбіжності, `2` — помилку входів або запуску. Після тайм-ауту використайте збережений `prompt_id`, щоб перевірити стан на сервері.
+
+## Візуальне приймання
+
+1. Відкрийте карту пози, `candidate.png` і `approved-frame.png`. Зіставте їх в однаковому масштабі з міткою точки опори з `run.json`. Для `NE3` перевірте `(64, 112)` і позначене на карті місце контакту передньої п’яти на ізометричній площині.
+2. Звірте напрямок, опорну ногу, коліно, п’яту, силует, куртку, джинси та видимі імпланти. Для технічної оцінки масштабу використовуйте висоту за напрямком і допуск, які повернула команда.
+3. Збережіть окремий `review.json` за [контрактом візуального звіту](../../templates/validation-report.md). Запишіть шлях або відбиток кандидата, карту й докази для критичних перевірок. Якщо критичний контакт чи позу неможливо підтвердити за пікселями, позначте перевірку як `NOT_VERIFIED`. Перевірте звіт через `python -B visual-accuracy/scripts/validate_report.py <шлях-до-review.json>`.
+
+Підтримка поз тварин, карт глибини, контурів і Blender описана як наступні сценарії Phase 3.
+
+## Корекція кольору готового NE3
+
+[Workflow корекції черевика](workflows/ne3/despill-api.json) приймає `candidate.png` із [попереднього кроку](#запуск-ne3). Завантажте цей PNG у локальний ComfyUI та підставте отримане ім’я в поле `inputs.image` вузла `1`. Вузол `20` повертає один PNG. Workflow послаблює зелений канал лише там, де той переважає обидва інші канали в області черевика. Область задана в координатах вихідного кадру 128×128. Альфа-канал і координати пікселів зберігаються.

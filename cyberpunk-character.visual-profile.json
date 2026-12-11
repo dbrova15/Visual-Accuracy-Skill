@@ -11,7 +11,7 @@
       "role": "approved four-direction idle design and scale baseline"
     },
     {
-      "path": "cyberpunk-character-walk-footfall-fixed-spritesheet.png",
+      "path": "cyberpunk-character-walk-ne3-comfyui-spritesheet.png",
       "role": "approved walk animation bound to the row evidence below"
     }
   ],
@@ -70,8 +70,8 @@
     "alpha_cutoff": 128,
     "comparison": {
       "reference": {
-        "path": "cyberpunk-character-walk-footfall-fixed-spritesheet.png",
-        "rgba_sha256": "69aac8b5ffb6b1322abaea655b77f7219361ea8c216a01eb007f2dfb73192513"
+        "path": "cyberpunk-character-walk-ne3-comfyui-spritesheet.png",
+        "rgba_sha256": "b4227feb25e95921855736b3e98da6476e2092eaf3407025e27b3fd0e32aa72f"
       },
       "slot_labels": [
         ["SW contact 1", "SW passing 1", "SW contact 2", "SW passing 2"],
@@ -120,7 +120,7 @@
         ]
       },
       "NE": {
-        "rgba_sha256": "9109697e2a63d9fdac8254c53c3dc39a700e21fd7e5a485ba62c3dad53190b7f",
+        "rgba_sha256": "5df7053da38ea732b67af4312537c5cbdbb97cfeb8861654313a6453163249bc",
         "pivot_px": [
           64,
           112
