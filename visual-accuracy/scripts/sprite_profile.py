@@ -61,8 +61,15 @@ def reviewed_rows(value, directions, cell_size):
     return evidence_by_hash
 
 
+def read_profile(path):
+    return mapping(parse_json(path.read_text(encoding="utf-8-sig")), "Visual Profile")
+
+
 def load_profile(path):
-    data = mapping(parse_json(path.read_text(encoding="utf-8-sig")), "Visual Profile")
+    return parse_profile(read_profile(path), path)
+
+
+def parse_profile(data, path):
     technical = mapping(data.get("technical"), "technical")
     sheet = mapping(data.get("sprite_sheet"), "sprite_sheet")
     scale = mapping(sheet.get("scale"), "sprite_sheet.scale")

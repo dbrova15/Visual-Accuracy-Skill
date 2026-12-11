@@ -11,8 +11,8 @@
       "role": "approved four-direction idle design and scale baseline"
     },
     {
-      "path": "cyberpunk-character-walk-spritesheet.png",
-      "role": "reviewed walk animation bound to the row evidence below"
+      "path": "cyberpunk-character-walk-footfall-fixed-spritesheet.png",
+      "role": "approved walk animation bound to the row evidence below"
     }
   ],
   "visual": {
@@ -68,6 +68,18 @@
       "NE"
     ],
     "alpha_cutoff": 128,
+    "comparison": {
+      "reference": {
+        "path": "cyberpunk-character-walk-footfall-fixed-spritesheet.png",
+        "rgba_sha256": "69aac8b5ffb6b1322abaea655b77f7219361ea8c216a01eb007f2dfb73192513"
+      },
+      "slot_labels": [
+        ["SW contact 1", "SW passing 1", "SW contact 2", "SW passing 2"],
+        ["SE contact 1", "SE passing 1", "SE contact 2", "SE passing 2"],
+        ["NW contact 1", "NW passing 1", "NW contact 2", "NW passing 2"],
+        ["NE contact 1", "NE passing 1", "NE contact 2", "NE passing 2"]
+      ]
+    },
     "scale": {
       "reference": {
         "path": "cyberpunk-character-spritesheet.png",
@@ -87,28 +99,28 @@
     },
     "reviewed_rows": {
       "SW": {
-        "rgba_sha256": "e5fd75465ab1b7f90c78bf7986c5cb06ad7f29bbfa41964c58e5b28b929fc44e",
+        "rgba_sha256": "318b5c28b2e0937442e34bc22e654feaf6e0e07b8c3e3e8b07f969e23deb45aa",
         "pivot_px": [
           64,
           112
         ]
       },
       "SE": {
-        "rgba_sha256": "d504f518ffb560be66667ff1f135ebbe6846fbcf4b4cbb28cb297e624207e06e",
+        "rgba_sha256": "07789bcf9877ac15b0ea3e1aed8dc5441e23cfbf8aedb817ac14972813e126e2",
         "pivot_px": [
           64,
           112
         ]
       },
       "NW": {
-        "rgba_sha256": "935d3296bf844427c8da1c10be0e11404fda8501cf9629e46fe0d757e8e5592c",
+        "rgba_sha256": "c0737b78a83d757ec4c3a94384cc6181b283b1f3cf7a5792c832acca843d036a",
         "pivot_px": [
           64,
           112
         ]
       },
       "NE": {
-        "rgba_sha256": "02d9f7c194677149da56b7b82855c9898da6dfe38973faf4607829d00a534312",
+        "rgba_sha256": "9109697e2a63d9fdac8254c53c3dc39a700e21fd7e5a485ba62c3dad53190b7f",
         "pivot_px": [
           64,
           112

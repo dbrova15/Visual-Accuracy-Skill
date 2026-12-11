@@ -42,6 +42,16 @@
       "NW,NE"
     ],
     "alpha_cutoff": 128,
+    "comparison": {
+      "reference": {
+        "path": "isometric-car-spritesheet.png",
+        "rgba_sha256": "bb506bae8313a3f9d3ba2f8f49340d695e5d1c6cefbe0f41ea44197e872007a4"
+      },
+      "slot_labels": [
+        ["SW", "SE"],
+        ["NW", "NE"]
+      ]
+    },
     "scale": {
       "reference": {
         "path": "isometric-car-scale-reference.png",

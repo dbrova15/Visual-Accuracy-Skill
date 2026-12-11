@@ -87,6 +87,20 @@ python -B scripts/validate_sprite_batch.py --item car.png car.visual-profile.jso
 
 Repeat `--item IMAGE PROFILE` for every image and its own Visual Profile. The command writes one JSON report to stdout with summary counts and the individual validator results in input order. Each item is marked `PASSED`, `FAILED` for a validation finding, or `ERROR` for an unreadable or unusable input. An item error leaves later items eligible for validation. The batch exits `0` if every item passes, `1` if an item fails or errors, and `2` for incorrect command usage.
 
+### Comparison with an approved sprite sheet
+
+```sh
+python -B scripts/compare_sprite_sheets.py candidate.png --profile character.visual-profile.json > comparison-validation-report.json
+```
+
+Set `sprite_sheet.comparison.reference.path` to the approved full atlas, relative to the profile, and record its `rgba_sha256` from the decoded RGBA bytes in row order. A PNG re-encoded with identical RGBA keeps its approval. Review changed reference pixels before updating the fingerprint. Give each slot a direction or phase label with the optional `slot_labels` matrix.
+
+Frames are compared at the declared grid positions in original cell coordinates. The report includes visible pixel similarity, silhouette intersection over union (`silhouette_iou`), and signed differences between the candidate and reference bounds. The optional thresholds `min_pixel_similarity`, `min_silhouette_iou`, and `max_bounds_delta_px` default to `1`, `1`, and `0` respectively. The existing scale reference still supplies the projected-height check.
+
+The `sprite_comparison` JSON report lists each cell's metrics and the locations of differences. A changed row without matching review evidence is measured at its declared position. Its direction and pivot remain unverified. Known misplaced rows are skipped and reported as structural differences. Review character identity and poses visually.
+
+Exit `0` means `PASSED`. Exit `1` means `DIFFERENT` or `UNVERIFIED`. Exit `2` means an input `ERROR` or incorrect command usage. Save the output to a report path separate from the inputs.
+
 ## Release evidence
 
 See [control scenarios](tests/scenarios/README.md) for labeled inputs, procedure and verification status. Reference sources are linked in each domain module. The [license](LICENSE) covers the skill's original code, text and procedural fixtures. Third-party references retain their own terms.

@@ -19,7 +19,7 @@ Use the explicit mode when supplied. With a request to review, default to `valid
 | `generate` | Specify, generate, inspect, and correct as needed. |
 | `validate` | Inspect existing files and report findings in chat or on stdout. This mode performs no image generation, edits, or file writes. |
 | `correct` | Inspect the source, select the smallest justified edit, and compare the edited candidate against the original. |
-| `compare` | Inspect two or more images against the user's criteria. Use technical metrics only under their documented assumptions. |
+| `compare` | Inspect images against the user's criteria. For sprite sheets with a Visual Profile and an approved atlas, run [frame-by-frame comparison](README.md#comparison-with-an-approved-sprite-sheet). |
 | `consistency` | Compare each image to a trusted reference or agreed baseline and track invariant traits across the set. |
 | `batch` | Process assets in order with shared and per-asset constraints. For profiled sprite sheets, run the [batch validator](README.md#batch-validation-of-profiled-sprite-sheets). Respect any total batch budget and report skipped assets. |
 
@@ -62,4 +62,4 @@ Read [quality assessment](references/quality-assessment.md) for evaluation and t
 
 ## Deliver
 
-Identify the selected output, outcome, remaining material defects and verification limits. Include concrete changes for a review-only request. Use the [report contract](templates/validation-report.md) for JSON and check it with `scripts/validate_report.py`. In read-only validation, return JSON in chat or on stdout if requested. In write-enabled modes, save requested or configured reports at a separate destination. Include the effective prompt and provider when delivering an ImageGen asset.
+Identify the selected output, outcome, remaining material defects and verification limits. Include concrete changes for a review-only request. For visual quality assessments, use the [report contract](templates/validation-report.md) and check it with `scripts/validate_report.py`. For sprite comparison, use the [comparison command's JSON](README.md#comparison-with-an-approved-sprite-sheet). In read-only validation, return JSON in chat or on stdout if requested. In write-enabled modes, save requested or configured reports at a separate destination. Include the effective prompt and provider when delivering an ImageGen asset.

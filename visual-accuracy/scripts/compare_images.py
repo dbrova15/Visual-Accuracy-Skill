@@ -14,7 +14,7 @@ if Image is not None:
     from PIL import ImageChops
 
 
-def similarity(left, right):
+def pixel_similarity(left, right):
     # Composite over black so hidden RGB cannot influence the metric.
     black = Image.new("RGB", left.size)
     left_visible = Image.composite(left.convert("RGB"), black, left.getchannel("A"))
@@ -23,20 +23,24 @@ def similarity(left, right):
     alpha_hist = ImageChops.difference(left.getchannel("A"), right.getchannel("A")).histogram()
     difference_sum = sum((index % 256) * count for index, count in enumerate(color_hist))
     difference_sum += sum(index * count for index, count in enumerate(alpha_hist))
-    return round(1 - difference_sum / (255 * 4 * left.width * left.height), 6)
+    return 1 - difference_sum / (255 * 4 * left.width * left.height)
 
 
-def silhouette_iou(left, right, cutoff):
-    left_mask = foreground_mask(left, cutoff)
-    right_mask = foreground_mask(right, cutoff)
-    if (
-        left_mask.getextrema() != (0, 255)
-        or right_mask.getextrema() != (0, 255)
-    ):
+def similarity(left, right):
+    return round(pixel_similarity(left, right), 6)
+
+
+def mask_iou(left_mask, right_mask):
+    if left_mask.getextrema() != (0, 255) or right_mask.getextrema() != (0, 255):
         return None
     intersection = ImageChops.darker(left_mask, right_mask).histogram()[255]
     union = ImageChops.lighter(left_mask, right_mask).histogram()[255]
-    return round(intersection / union, 6)
+    return intersection / union
+
+
+def silhouette_iou(left, right, cutoff):
+    overlap = mask_iou(foreground_mask(left, cutoff), foreground_mask(right, cutoff))
+    return round(overlap, 6) if overlap is not None else None
 
 
 def check(args):
