@@ -1,0 +1,77 @@
+{
+  "id": "isometric-car",
+  "asset_type": "vehicle_sprite",
+  "reference_images": [
+    {
+      "path": "isometric-car-sprite.png",
+      "role": "approved front-view identity"
+    },
+    {
+      "path": "isometric-car-scale-reference.png",
+      "role": "same-scale front and rear reference cells rendered from the selected source views"
+    }
+  ],
+  "visual": {
+    "silhouette": "compact red civilian hatchback",
+    "identity_traits": [
+      "black tires with matching silver rims",
+      "blue-gray windows",
+      "black rocker trim",
+      "one centerline roof antenna"
+    ]
+  },
+  "camera": {
+    "projection": "orthographic isometric",
+    "view": "front and rear three-quarter",
+    "facing": "one direction per cell, listed left to right for each row"
+  },
+  "technical": {
+    "width_px": 128,
+    "height_px": 128,
+    "format": "PNG",
+    "alpha": "transparent",
+    "pivot_px": [
+      64,
+      86
+    ]
+  },
+  "sprite_sheet": {
+    "columns": 2,
+    "row_directions": [
+      "SW,SE",
+      "NW,NE"
+    ],
+    "alpha_cutoff": 128,
+    "scale": {
+      "reference": {
+        "path": "isometric-car-scale-reference.png",
+        "columns": 2,
+        "directions": [
+          "SW,SE",
+          "NW,NE"
+        ],
+        "pivot_px": [
+          64,
+          86
+        ]
+      },
+      "tolerance_px": 2
+    },
+    "reviewed_rows": {
+      "SW,SE": {
+        "rgba_sha256": "fe9151d3536b10a33142bb030d70113da4bbff567db030175cbf9ac981185d38",
+        "pivot_px": [
+          64,
+          86
+        ]
+      },
+      "NW,NE": {
+        "rgba_sha256": "b7a6ae48f791770065b894f4c9ddf3d007ea2084a893f04761559de072f8d525",
+        "pivot_px": [
+          64,
+          86
+        ]
+      }
+    }
+  }
+}

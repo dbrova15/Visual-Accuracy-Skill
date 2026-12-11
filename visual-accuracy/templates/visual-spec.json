@@ -1,0 +1,36 @@
+{
+  "asset_type": "character_portrait",
+  "subject": "Traveler turning toward the viewer",
+  "style": "stylized realism",
+  "camera": {
+    "projection": "perspective",
+    "view": "three-quarter",
+    "framing": "waist-up"
+  },
+  "technical": {
+    "width_px": null,
+    "height_px": null,
+    "format": "PNG",
+    "alpha": "any"
+  },
+  "modules": [
+    "human-anatomy",
+    "lighting"
+  ],
+  "required": [
+    {
+      "id": "HANDS",
+      "description": "Visible hand wraps around the mug handle",
+      "critical": true
+    }
+  ],
+  "preferred": [
+    "Soft directional light"
+  ],
+  "preserve": [
+    "Existing face and jacket design if editing"
+  ],
+  "intentional_departures": [],
+  "references": [],
+  "unknowns": []
+}

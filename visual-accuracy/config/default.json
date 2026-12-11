@@ -1,0 +1,119 @@
+{
+  "quality_profile": "balanced",
+  "save_json_report": false,
+  "technical": {
+    "alpha": "any"
+  },
+  "asset_profiles": {
+    "item_icon": {
+      "dimensions_px": [
+        64,
+        64
+      ],
+      "format": "PNG",
+      "alpha": "transparent",
+      "projection": "orthographic three-quarter",
+      "scale": "consistent padding and optical size",
+      "palette": "project palette"
+    },
+    "character_card": {
+      "dimensions_px": [
+        768,
+        1024
+      ],
+      "format": "PNG",
+      "alpha": "any",
+      "projection": "project portrait camera",
+      "scale": "shared framing and text-safe region",
+      "palette": "project card palette"
+    },
+    "character_portrait": {
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "alpha": "any",
+      "projection": "portrait perspective",
+      "scale": "shared head size and eye line",
+      "palette": "character profile"
+    },
+    "isometric_object": {
+      "dimensions_px": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "alpha": "transparent",
+      "projection": "isometric",
+      "scale": "shared pixels per world unit and ground pivot",
+      "palette": "tileset palette"
+    },
+    "character_sprite": {
+      "dimensions_px": [
+        64,
+        64
+      ],
+      "format": "PNG",
+      "alpha": "transparent",
+      "projection": "orthographic side",
+      "scale": "fixed cell, baseline and pivot",
+      "palette": "approved sprite palette"
+    },
+    "texture": {
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "alpha": "any",
+      "projection": "surface-aligned",
+      "scale": "uniform texel density and seamless edges when tiled",
+      "palette": "material specification"
+    },
+    "tile": {
+      "dimensions_px": [
+        32,
+        32
+      ],
+      "format": "PNG",
+      "alpha": "any",
+      "projection": "orthographic top-down",
+      "scale": "one grid cell and matching seams",
+      "palette": "tileset palette"
+    },
+    "ui_element": {
+      "dimensions_px": [
+        128,
+        32
+      ],
+      "format": "PNG",
+      "alpha": "transparent",
+      "projection": "front",
+      "scale": "project UI density and slice margins",
+      "palette": "UI theme"
+    },
+    "background": {
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "alpha": "any",
+      "projection": "scene camera",
+      "scale": "shared parallax layer dimensions",
+      "palette": "scene lighting palette"
+    },
+    "concept_art": {
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "alpha": "any",
+      "projection": "brief-dependent",
+      "scale": "preserve readable subject and framing",
+      "palette": "art direction"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Локальні специфікації Codex
+/.specs/
+
+# Кеші Python та інструментів перевірки
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Локальні звіти перевірки
+sprite-batch-report.json
+sprite-batch-report-*.json
+validation-report.json
+validation-report-*.json
+*-validation-report.json
+/validation-reports/
+/visual-accuracy/validation-reports/

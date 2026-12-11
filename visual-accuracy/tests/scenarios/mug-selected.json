@@ -1,0 +1,35 @@
+{
+  "asset": "../fixtures/mug-corrected.png",
+  "profile": "production",
+  "status": "PASSED",
+  "overall_score": 96.67,
+  "confidence": "high",
+  "visual_inspected": true,
+  "scores": {
+    "anatomy": "NOT_APPLICABLE",
+    "geometry": 98,
+    "perspective": 96,
+    "physics": 96,
+    "lighting": 96,
+    "consistency": 96
+  },
+  "critical_checks": [
+    {
+      "id": "MARK",
+      "requirement": "Retain the left cobalt mark and remove the right mark",
+      "status": "VERIFIED",
+      "evidence": "One cobalt circle remains on the left; the former right mark has been filled with cream shading."
+    },
+    {
+      "id": "HANDLE",
+      "requirement": "Preserve the single loop handle and mug silhouette",
+      "status": "VERIFIED",
+      "evidence": "The right edge still has one loop with the original attachment and overall outline in the same framing."
+    }
+  ],
+  "issues": [],
+  "iterations": 1,
+  "correction_limit": 1,
+  "stop_reason": "completed",
+  "generator": "imagegen"
+}

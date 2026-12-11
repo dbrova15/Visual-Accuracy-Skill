@@ -1,0 +1,45 @@
+{
+  "weights": {
+    "anatomy": 25,
+    "geometry": 25,
+    "perspective": 15,
+    "physics": 15,
+    "lighting": 10,
+    "consistency": 10
+  },
+  "profiles": {
+    "draft": {
+      "target_score": 70,
+      "max_corrections": 1,
+      "allowed_severities": [
+        "MAJOR",
+        "MINOR",
+        "INFO"
+      ]
+    },
+    "balanced": {
+      "target_score": 85,
+      "max_corrections": 3,
+      "allowed_severities": [
+        "MAJOR",
+        "MINOR",
+        "INFO"
+      ]
+    },
+    "production": {
+      "target_score": 90,
+      "max_corrections": 5,
+      "allowed_severities": [
+        "MINOR",
+        "INFO"
+      ]
+    },
+    "strict": {
+      "target_score": 95,
+      "max_corrections": 8,
+      "allowed_severities": [
+        "INFO"
+      ]
+    }
+  }
+}

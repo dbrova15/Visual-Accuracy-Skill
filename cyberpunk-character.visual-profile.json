@@ -1,0 +1,119 @@
+{
+  "id": "cyberpunk-character",
+  "asset_type": "character_sprite",
+  "reference_images": [
+    {
+      "path": "cyberpunk-character-comic.png",
+      "role": "approved identity and comic costume design"
+    },
+    {
+      "path": "cyberpunk-character-spritesheet.png",
+      "role": "approved four-direction idle design and scale baseline"
+    },
+    {
+      "path": "cyberpunk-character-walk-spritesheet.png",
+      "role": "reviewed walk animation bound to the row evidence below"
+    }
+  ],
+  "visual": {
+    "silhouette": "full-body isometric comic character with asymmetric side-swept hair and a fitted biker jacket",
+    "identity_traits": [
+      "dark side-swept undercut shaved at the anatomical left temple",
+      "one slate gray implant with a cyan light on the anatomical left temple",
+      "articulated slate gray forearm implants with cyan strips on both arms",
+      "human hands"
+    ],
+    "equipment": [
+      "black leather biker jacket with pushed-up sleeves and silver hardware",
+      "dark shirt",
+      "blue denim jeans",
+      "plain black ankle boots"
+    ],
+    "palette": [
+      "black leather",
+      "slate gray metal",
+      "cyan implants",
+      "blue denim",
+      "magenta and cyan rim highlights"
+    ]
+  },
+  "camera": {
+    "projection": "orthographic isometric",
+    "view": "front and rear three-quarter",
+    "facing": "direction per row",
+    "elevation_degrees": 35
+  },
+  "technical": {
+    "width_px": 128,
+    "height_px": 128,
+    "format": "PNG",
+    "alpha": "transparent",
+    "pivot_px": [
+      64,
+      112
+    ]
+  },
+  "allowed_variation": [
+    "opposite contacts and passing poses in the walk cycle",
+    "natural limb occlusion and temple implant visibility by view",
+    "foreshortening and silhouette changes from the pose"
+  ],
+  "sprite_sheet": {
+    "animation": "walk",
+    "columns": 4,
+    "row_directions": [
+      "SW",
+      "SE",
+      "NW",
+      "NE"
+    ],
+    "alpha_cutoff": 128,
+    "scale": {
+      "reference": {
+        "path": "cyberpunk-character-spritesheet.png",
+        "columns": 2,
+        "directions": [
+          "SW",
+          "SE",
+          "NW",
+          "NE"
+        ],
+        "pivot_px": [
+          64,
+          112
+        ]
+      },
+      "tolerance_px": 2
+    },
+    "reviewed_rows": {
+      "SW": {
+        "rgba_sha256": "e5fd75465ab1b7f90c78bf7986c5cb06ad7f29bbfa41964c58e5b28b929fc44e",
+        "pivot_px": [
+          64,
+          112
+        ]
+      },
+      "SE": {
+        "rgba_sha256": "d504f518ffb560be66667ff1f135ebbe6846fbcf4b4cbb28cb297e624207e06e",
+        "pivot_px": [
+          64,
+          112
+        ]
+      },
+      "NW": {
+        "rgba_sha256": "935d3296bf844427c8da1c10be0e11404fda8501cf9629e46fe0d757e8e5592c",
+        "pivot_px": [
+          64,
+          112
+        ]
+      },
+      "NE": {
+        "rgba_sha256": "02d9f7c194677149da56b7b82855c9898da6dfe38973faf4607829d00a534312",
+        "pivot_px": [
+          64,
+          112
+        ]
+      }
+    }
+  }
+}
