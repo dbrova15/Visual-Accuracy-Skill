@@ -61,6 +61,8 @@ Read [quality assessment](references/quality-assessment.md) for evaluation and t
 
 Коли меч, інший видовжений жорсткий предмет або пошкоджений одяг важливий для кадру, задай у промпті видимі ознаки з відповідного довідника. Під час перегляду перевір силует кожного предмета в повному кадрі, а на збільшенні простеж геометрію біля з’єднань і перекриттів та форму тканини на краях і в місцях розривів. Застосуй ті самі перевірки після локального виправлення.
 
+Якщо в межах огляду видно меч, окремо застосуй [перевірку осі клинка й руків’я](references/object-geometry.md#вісь-клинка-й-руківя). Збільш ділянку з рукою та гардою, навіть коли меч займає малу частину кадру. Повтори перевірку після правки цієї ділянки або перед відбором кандидата, якщо геометрія меча має зберегтися.
+
 ## Correct and select
 
 - Start with the best inspected candidate (the source in correction mode). Address one confirmed defect or a related group with a [correction prompt](templates/correction-prompt.md). Prefer a localized edit and name every relevant invariant. Preserve approved style, composition, identity and surrounding content within the brief.
