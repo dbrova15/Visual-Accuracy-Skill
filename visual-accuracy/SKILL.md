@@ -20,6 +20,10 @@ Use the explicit mode when supplied. With a request to review, default to `valid
 
 Для дозволеної `.blend`-сцени скористайся [експортом референсів із Blender](integrations/blender/README.md). Узгодь масштаб, ціль, нахил і діапазон Z для всіх ракурсів. У Depth workflow передай кольоровий PNG і карту глибини з одного ракурсу.
 
+Для [допуску спрайт-листа до імпорту](README.md#перевірка-спрайт-листа-перед-імпортом) із записом в історію запусти `scripts/validate_sprite_for_import.py` із Visual Profile та окремим каталогом історії. Допуск підтверджує `admitted: true`. У разі розбіжності вкажи кадр або рядок і причину з `comparison.findings`. Якщо бракує доказів, звір позу, контакт і напрямок візуально перед окремим затвердженням.
+
+Для підключення затвердженого атласу до [сцени приймання в Godot](integrations/godot/README.md) використай узгоджену редакцію профілю проєкту й прочитай `project_style.review`, якщо поле наявне. Для кількох варіантів кадрів зістав кожен результат [пакетної генерації в локальному ComfyUI](integrations/comfyui/README.md#пакетна-генерація-кадрів-ходьби) з окремим записом перевірки атласу.
+
 | Mode | Action |
 | --- | --- |
 | `generate` | Specify, generate, inspect, and correct as needed. |

@@ -103,6 +103,23 @@ The `sprite_comparison` JSON report lists each cell's metrics and the locations 
 
 Exit `0` means `PASSED`. Exit `1` means `DIFFERENT` or `UNVERIFIED`. Exit `2` means an input `ERROR` or incorrect command usage. Save the output to a report path separate from the inputs.
 
+### Перевірка спрайт-листа перед імпортом
+
+```sh
+python -B scripts/validate_sprite_for_import.py walk-candidate.png --profile character.visual-profile.json --history-dir validation-reports/phase-4/history
+```
+
+Команда звіряє кандидат із затвердженим атласом за параметрами й допусками Visual Profile. Вона повертає JSON у stdout і зберігає той самий звіт у `<history-dir>/<run-id>/report.json`. Історія містить час UTC, SHA‑256 файлів входу та редакції профілю, відбитки RGBA затвердженого атласу, рішення й покадрову діагностику. Кожен запуск створює окремий запис.
+
+| Рішення | Код | Значення |
+| --- | --- | --- |
+| `PASSED` | `0` | `admitted: true`. Обов’язкові перевірки пройшли й історію збережено. |
+| `FAILED` | `1` | Підтверджено розбіжність. Звіт локалізує її у `comparison.findings`. |
+| `UNVERIFIED` | `1` | Бракує підтвердження еталона або інших обов’язкових доказів. |
+| `ERROR` | `2` | Непридатний вхід, зміна входу під час перевірки або збій запису. За збою запису `history_path` має значення `null`. |
+
+`profile_checks.pivot` у звіті порівняння підтверджує зареєстровану точку опори збігом із перевіреними рядками. Фактичний контакт стоп і прив’язку в анімації огляньте після імпорту. Зміни дизайну, маскування чи фази кроку розглядайте як окреме рішення про затвердження.
+
 ## Release evidence
 
 See [control scenarios](tests/scenarios/README.md) for labeled inputs, procedure and verification status. Reference sources are linked in each domain module. The [license](LICENSE) covers the skill's original code, text and procedural fixtures. Third-party references retain their own terms.
