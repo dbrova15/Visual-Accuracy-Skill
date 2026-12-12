@@ -14,7 +14,11 @@ Use the user's language in replies. Inspect actual images to assess visual quali
 
 Use the explicit mode when supplied. With a request to review, default to `validate`. With a request to fix, use `correct`. A request for a new image routes to `generate`.
 
-Якщо користувач явно обрав локальний ComfyUI для одного кадру із заданою позою, застосуй [маршрут ComfyUI](integrations/comfyui/README.md). Використай наданий API-workflow і карту пози, оглянь отриманий PNG за Visual Profile та окремо підтвердь фазу, напрямок, точку опори й контакт стопи. Статус `AWAITING_REVIEW` підтверджує лише технічні критерії.
+Якщо користувач явно обрав локальний ComfyUI для одного кадру із заданою позою, застосуй [маршрут ComfyUI](integrations/comfyui/README.md). Використай наданий API-workflow і карту пози. Для людського спрайта звір фазу, напрямок, опору й контакт стопи за Visual Profile. Для Animal Pose зістав вид, анатомію й видимі контакти лап із референсом. Статус `AWAITING_REVIEW` підтверджує лише технічні критерії.
+
+Для [глибини, контурів і масок у локальному ComfyUI](integrations/comfyui/README.md#глибина-контури-та-маски) підстав готову карту та референс у відповідний workflow. Для локальної правки перевір видиму зміну всередині маски й точний збіг декодованих RGBA-пікселів поза нею.
+
+Для дозволеної `.blend`-сцени скористайся [експортом референсів із Blender](integrations/blender/README.md). Узгодь масштаб, ціль, нахил і діапазон Z для всіх ракурсів. У Depth workflow передай кольоровий PNG і карту глибини з одного ракурсу.
 
 | Mode | Action |
 | --- | --- |

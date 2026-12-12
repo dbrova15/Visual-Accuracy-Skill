@@ -1,0 +1,100 @@
+{
+  "source": "https://commons.wikimedia.org/wiki/File:Dog_side_view.jpg",
+  "license": "public domain (BlueIllusions)",
+  "landmark_format": "AP-10K",
+  "method": "manual annotation",
+  "canvas_px": [
+    576,
+    448
+  ],
+  "landmarks": {
+    "L_eye": [
+      96,
+      105
+    ],
+    "R_eye": null,
+    "nose": [
+      61,
+      96
+    ],
+    "neck": [
+      159,
+      170
+    ],
+    "tail_root": [
+      401,
+      206
+    ],
+    "L_shoulder": [
+      169,
+      222
+    ],
+    "L_elbow": [
+      176,
+      304
+    ],
+    "L_front_paw": [
+      161,
+      412
+    ],
+    "R_shoulder": [
+      181,
+      223
+    ],
+    "R_elbow": [
+      194,
+      295
+    ],
+    "R_front_paw": [
+      158,
+      388
+    ],
+    "L_hip": [
+      402,
+      251
+    ],
+    "L_stifle": [
+      402,
+      322
+    ],
+    "L_hind_paw": [
+      448,
+      431
+    ],
+    "R_hip": [
+      391,
+      251
+    ],
+    "R_stifle": [
+      383,
+      308
+    ],
+    "R_hind_paw": [
+      434,
+      399
+    ]
+  },
+  "vertebrate_axis": "left profile of a stationary beagle",
+  "apparent_ground_contact_px": {
+    "L_front": [
+      161,
+      416
+    ],
+    "R_front": [
+      158,
+      392
+    ],
+    "L_hind": [
+      448,
+      437
+    ],
+    "R_hind": [
+      433,
+      406
+    ]
+  },
+  "partly_occluded": [
+    "R_front",
+    "R_hind"
+  ]
+}

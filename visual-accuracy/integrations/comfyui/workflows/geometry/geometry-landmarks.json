@@ -1,0 +1,51 @@
+{
+  "method": "Orthographic ray-box intersection in an original three-box scene. Grayscale increases towards the camera.",
+  "planes": {
+    "back": {
+      "top_sample_px": [
+        264,
+        118
+      ],
+      "gray_depth": 104,
+      "bounds_px": [
+        184,
+        76,
+        345,
+        263
+      ]
+    },
+    "left": {
+      "top_sample_px": [
+        158,
+        226
+      ],
+      "gray_depth": 118,
+      "bounds_px": [
+        72,
+        181,
+        245,
+        352
+      ]
+    },
+    "near": {
+      "top_sample_px": [
+        307,
+        279
+      ],
+      "gray_depth": 134,
+      "bounds_px": [
+        214,
+        230,
+        400,
+        388
+      ]
+    }
+  },
+  "segmentation_color": "#ff0040",
+  "inpainting_bounds_px": [
+    316,
+    300,
+    390,
+    367
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "geometry_mode": "segmentation",
+  "control": {
+    "node_id": "2",
+    "input": "image"
+  },
+  "reference": {
+    "node_id": "3",
+    "input": "image"
+  },
+  "output_node": "11",
+  "selector_node": "4"
+}

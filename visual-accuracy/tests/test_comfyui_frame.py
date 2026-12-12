@@ -121,16 +121,23 @@ class FramePilot(unittest.TestCase):
         return {"job": {"status": {"completed": True, "status_str": "success"},
                         "outputs": {"2": {"images": images}}}}
 
-    def run_with_server(self):
+    def run_with_server(self, **options):
         with server_with(self.responses) as (server, requests):
-            return self.invoke(server), requests
+            return self.invoke(server, **options), requests
 
-    def invoke(self, server):
-        return run(argparse.Namespace(
+    def invoke(self, server, **options):
+        args = dict(
             server=server, workflow=self.workflow, bindings=self.bindings, pose=self.pose,
             design_reference=None, profile=self.profile, direction="NE", phase=3, timeout=2,
-            output_dir=self.folder,
-        ))
+            output_dir=self.folder, animal_reference=None, species=None, control=None, reference=None,
+        )
+        args.update(options)
+        return run(argparse.Namespace(**args))
+
+    def pose_format(self, name):
+        bindings = json.loads(self.bindings.read_text(encoding="utf-8"))
+        bindings["pose_format"] = name
+        self.bindings.write_text(json.dumps(bindings), encoding="utf-8")
 
     def png_bytes(self, image):
         stream = io.BytesIO()
@@ -141,6 +148,7 @@ class FramePilot(unittest.TestCase):
         originals = {path: path.read_bytes() for path in (self.workflow, self.pose, self.profile)}
         report, requests = self.run_with_server()
         self.assertEqual(report["status"], "AWAITING_REVIEW")
+        self.assertEqual(report["pose_format"], "openpose")
         self.assertEqual(report["visual_review"], "NOT_VERIFIED")
         self.assertEqual(report["technical"]["expected_pivot_px"], [64, 112])
         self.assertEqual(report["technical"]["pivot_status"], "NOT_VERIFIED")
@@ -202,6 +210,46 @@ class FramePilot(unittest.TestCase):
         self.workflow.write_text(json.dumps(graph), encoding="utf-8")
         report, requests = self.run_with_server()
         self.assertIn("ControlNet", report["error"]["message"])
+        self.assertEqual(requests, [])
+
+    def test_dwpose_uses_existing_sprite_profile(self):
+        self.pose_format("dwpose")
+        report, _ = self.run_with_server()
+        self.assertEqual(report["pose_format"], "dwpose")
+        self.assertTrue(report["technical"]["ok"])
+        self.assertEqual(report["technical"]["expected_pivot_px"], [64, 112])
+
+    def test_animal_pose_reference_and_unverified_visual_checks(self):
+        self.pose_format("animal-pose")
+        params = dict(profile=None, direction=None, phase=None, animal_reference=self.pose, species="dog")
+        report, _ = self.run_with_server(**params)
+        self.assertEqual(report["status"], "AWAITING_REVIEW")
+        self.assertEqual(report["reference"]["species"], "dog")
+        self.assertIsNone(report["profile_path"])
+        self.assertEqual(report["technical"]["visual_checks"], dict.fromkeys(
+            ("species", "anatomy", "ground_contact"), "NOT_VERIFIED"))
+        smaller = self.target.reference_cell.resize((96,96))
+        self.responses["GET", "/view"] = 200, self.png_bytes(smaller)
+        report, _ = self.run_with_server(**params)
+        self.assertEqual(report["status"], "TECHNICAL_FAILED")
+
+    def test_pose_variants_reject_incompatible_input_before_upload(self):
+        for pose_format, options, message in (
+            ("animal-pose", {}, "--animal-reference"),
+            ("dwpose", {"animal_reference": self.pose, "species": "dog"}, "animal-pose"),
+            ("unknown", {}, "pose_format"),
+        ):
+            with self.subTest(pose_format=pose_format):
+                self.pose_format(pose_format)
+                report, requests = self.run_with_server(**options)
+                self.assertIn(message, report["error"]["message"])
+                self.assertEqual(requests, [])
+
+    def test_blank_pose_map_rejected_for_dwpose(self):
+        self.pose_format("dwpose")
+        Image.new("RGB",(128,128)).save(self.pose)
+        report, requests = self.run_with_server()
+        self.assertIn("nonempty PNG pose map", report["error"]["message"])
         self.assertEqual(requests, [])
 
     def test_invalid_technical_output_is_retained_without_approval(self):

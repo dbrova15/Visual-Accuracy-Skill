@@ -47,7 +47,9 @@ $visual-accuracy Check consistency across these animation frames.
 
 The agent starts with the [skill instructions](SKILL.md), loads relevant references, and applies [quality profiles](config/quality-profiles.json). The default is `balanced`. The four profiles target 70, 85, 90 and 95, with at most 1, 3, 5 and 8 correction attempts respectively. Users can override the cap and set a separate generation budget. Critical defects always block acceptance. Production and strict also reject major defects. Strict requires any outstanding minor defects to be corrected. For the status and evidence contract see [validation reports](templates/validation-report.md).
 
-The [ImageGen workflow](integrations/imagegen/README.md) uses the built-in tool where available. The optional [ComfyUI](integrations/comfyui/README.md) and [Blender](integrations/blender/README.md) paths are documented extension points. If ImageGen is unavailable, the agent can still inspect images and prepare prompts when the required visual input is accessible. An unavailable visual tool leaves semantic checks unverified.
+The [ImageGen workflow](integrations/imagegen/README.md) uses the built-in tool where available. If ImageGen is unavailable, the agent can still inspect images and prepare prompts when the required visual input is accessible. An unavailable visual tool leaves semantic checks unverified.
+
+Для локальної генерації з геометричним контролем дивись [маршрут ComfyUI](integrations/comfyui/README.md). [Експортер Blender](integrations/blender/README.md) готує узгоджені ортографічні рендери та карти глибини для цього маршруту.
 
 ## Command-line validators
 
